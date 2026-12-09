@@ -1,17 +1,7 @@
-# Load packages ----------------------------------------------------------------
-library(shiny)
-library(bslib)
-library(ggplot2)
-library(tools)
-library(thematic)
-library(dplyr)
-library(DT)
-library(mvtnorm)
-library(gsDesign)
-library(rootSolve)
-library(shinythemes)
+# Packages are imported via NAMESPACE (see gsEstimators-package.R)
 # Define UI --------------------------------------------------------------------
-ui <- page_sidebar(
+app_ui <- function() {
+  page_sidebar(
   theme = bs_theme(bootswatch = "cerulean"),
   title = "Group Sequential Estimators",
   sidebar= sidebar(
@@ -692,12 +682,13 @@ ui <- page_sidebar(
     row_heights = c(4,2,2)
   )
 )
+}
 
 
 
 
 #DEFINE SERVER -----------------------------------------------------------------
-server <- function(input, output, session) {
+app_server <- function(input, output, session) {
 
 
   #Set reactive estimator value
@@ -1855,5 +1846,4 @@ server <- function(input, output, session) {
 
 
 
-#CREATE SHINY APP---------------------------------------------------------------
-shinyApp(ui = ui, server = server)
+#Shiny app is created by run_app() in app_run.R---------------------------------------------------------------
