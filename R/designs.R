@@ -168,7 +168,7 @@ design_normal_crossover <- function(mu_ab, mu_ba, n_ab, n_ba, var_ab, var_ba) {
       # NOTE: this adds the two group means, while mle() subtracts them. Kept
       # as it was before the refactor until the authors confirm which is meant.
       list(info_vector = info_vector,
-           z = 0.5 * (mu_ab + mu_ba) * sqrt(info_vector))
+           z = 0.5 * (mu_ab - mu_ba) * sqrt(info_vector))
     },
     mle = function(k) 0.5 * (mu_ab[k] - mu_ba[k]),
     cmle = function(k) {
