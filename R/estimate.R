@@ -60,6 +60,48 @@ check_stage_conditional <- function(stage_conditional, stage) {
   errors
 }
 
+# Planned information for stages the trial did not reach ------------------------
+#
+# The ubc-MLE averages over every stage the trial could have stopped at, so
+# after an early stop it needs the information at the stages that were never
+# reached. `planned` gives the planned cumulative sample size, or the planned
+# information fraction, at every stage 1 to max_stage (e.g. "200, 400" or
+# "0.5, 1"). Only the ratios matter: information is taken to grow in proportion
+# to it from the information observed at the stage reached.
+
+check_planned <- function(planned, stage, max_stage) {
+  if (stage >= max_stage) return(NULL)
+  if (is.null(planned) || length(planned) == 0 || all(is.na(planned))) {
+    return(paste0("The ubc-MLE after an early stop needs the planned ",
+                  "cumulative sample size (or information fraction) at every ",
+                  "stage, including the stages the trial did not reach"))
+  }
+  if (anyNA(planned)) {
+    return("Planned sample sizes must all be numbers")
+  }
+  errors <- NULL
+  if (length(planned) != max_stage) {
+    errors <- c(errors, paste0("Planned sample sizes must have one value per ",
+                               "stage (", max_stage, ")"))
+  }
+  if (any(planned <= 0)) {
+    errors <- c(errors, "Planned sample sizes must be positive")
+  }
+  if (any(diff(planned) <= 0)) {
+    errors <- c(errors, "Planned sample sizes must be increasing")
+  }
+  errors
+}
+
+# Information at every stage: observed up to `stage`, then scaled by the
+# planned values for the stages not reached
+full_info <- function(info_vector, planned, stage, max_stage) {
+  if (stage >= max_stage) return(info_vector)
+  observed <- info_vector[seq_len(stage)]
+  later <- (stage + 1):max_stage
+  c(observed, observed[stage] * planned[later] / planned[stage])
+}
+
 #' Compute one group sequential estimator
 #'
 #' @param design A design from one of the `design_*()` functions.
@@ -70,17 +112,20 @@ check_stage_conditional <- function(stage_conditional, stage) {
 #'   stages 1 to `max_stage - 1` (numbers or comma separated strings).
 #' @param search Search interval for the root finding or optimisation.
 #' @param stage_conditional Stage to condition on, for the cMLE.
+#' @param planned Planned cumulative sample size (or information fraction) at
+#'   every stage. Only used by the ubc-MLE after an early stop.
 #' @param control Settings from [gs_control()].
 #' @return A number (or numbers), or a character vector of error messages.
 #' @noRd
 gs_estimate <- function(design, estimator, stage, max_stage, lower = NULL,
                         upper = NULL, search = NULL, stage_conditional = stage,
-                        control = gs_control()) {
+                        planned = NULL, control = gs_control()) {
 
   estimator <- match.arg(estimator, unname(estimator_labels))
   lower <- vector_input(lower)
   upper <- vector_input(upper)
   search <- vector_input(search)
+  planned <- suppressWarnings(vector_input(planned))
 
   errors <- c(design$check(stage, max_stage),
               stage_input_checks(stage = stage, max_stage = max_stage))
@@ -92,6 +137,9 @@ gs_estimate <- function(design, estimator, stage, max_stage, lower = NULL,
   }
   if (estimator == "cmle") {
     errors <- c(errors, check_stage_conditional(stage_conditional, stage))
+  }
+  if (estimator == "ubc_mle") {
+    errors <- c(errors, check_planned(planned, stage, max_stage))
   }
   if (!is.null(errors)) {
     return(errors)
@@ -119,7 +167,9 @@ gs_estimate <- function(design, estimator, stage, max_stage, lower = NULL,
                     rel_tol = ct$rel_tol, abs_tol = ct$abs_tol,
                     subdivisions = ct$subdivisions),
       ubc_mle = ubc_MLE(mle = design$mle(stage), stage = stage,
-                        max_stage = max_stage, info_vector = s$info_vector,
+                        max_stage = max_stage,
+                        info_vector = full_info(s$info_vector, planned,
+                                                stage, max_stage),
                         c_region = c_region, theta_lower = search[1],
                         theta_upper = search[2], eps = ct$eps,
                         rel_tol = ct$rel_tol, abs_tol = ct$abs_tol),

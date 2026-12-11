@@ -27,11 +27,10 @@ umvcue <- function(stage, max_stage, c_region, info_vector, z = NULL, theta = 0,
   }
 
   #Calculate density of Z_(k-1) conditional on (stage, z) ------------------------------------------
-  conditional_density <- Vectorize(function(zk) {
+  conditional_density <- function(zk) {
     zk_conditional_dsnorm(zk = zk, z = z, stage = stage, max_stage = max_stage, c_region = c_region,
-                          info_vector = info_vector, theta = theta, eps = eps)
-
-  }, vectorize.args = "zk")
+                          info_vector = info_vector, theta = theta)
+  }
 
   #Calculate normalizing constant for integrating over expectation ---------------
   norm_const <- integrate(conditional_density, lower = c_region[stage - 1, 1],

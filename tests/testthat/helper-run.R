@@ -26,5 +26,6 @@ run_case <- function(case, estimator, control = default_control) {
               max_stage = case$max_stage, lower = case$lower,
               upper = case$upper, search = case$search,
               stage_conditional = case$stage_conditional,
+              planned = case$planned,
               control = do.call(gs_control, control))
 }

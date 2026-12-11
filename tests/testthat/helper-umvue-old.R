@@ -10,7 +10,7 @@ umvue_eps_reference <- function(stage, max_stage, c_region, info_vector, z, thet
   }
 
   conditional_density <- Vectorize(function(z1) {
-    z1_conditional_dsnorm(z1 = z1, z = z, stage = stage, max_stage = max_stage, c_region = c_region,
+    z1_conditional_dsnorm_eps_reference(z1 = z1, z = z, stage = stage, max_stage = max_stage, c_region = c_region,
                           info_vector = info_vector, theta = theta, eps = eps)
 
   }, vectorize.args = "z1")

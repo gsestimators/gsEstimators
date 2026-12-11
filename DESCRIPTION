@@ -20,7 +20,8 @@ Imports:
     DT,
     mvtnorm,
     rootSolve,
-    shinythemes
+    shinythemes,
+    tmvtnorm
 Suggests:
     testthat (>= 3.0.0),
     knitr,

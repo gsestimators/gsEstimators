@@ -59,7 +59,7 @@ test_cases <- list(
   # Trial stopped at stage 1 of 2
   normal_parallel_stop1 = list(design = "normal_parallel", stage = 1,
     max_stage = 2, lower = "-Inf", upper = "2.797", stage_conditional = 2,
-    search = "-10,10",
+    search = "-10,10", planned = "34, 78",
     data = list(mu_c = "3", mu_e = "6.5", n_c = "34", n_e = "34",
                 var_c = "25", var_e = "25")),
 

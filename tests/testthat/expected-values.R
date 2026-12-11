@@ -1,127 +1,129 @@
-# Expected outputs recorded from the package before the refactor
-# (commit 8c2c7d8, seed 2026 before each call). Text results are
-# compared with whitespace collapsed.
+# Expected outputs recorded from the package on 11 Dec 2026, after the exact
+# density functions (no eps), the estimator fixes, the planned information
+# input and the deterministic pmvnorm (Miwa) in psnorm()/dsnorm(). Seed 2026
+# before each call, see run_case(). Text results are compared with whitespace
+# collapsed.
 expected <- list(
   binary_single_2 = list(
     ovr_mle = 0.126748251748252,
     stg1_mle = 0.073019801980198,
-    mue = 0.0919722335720903,
-    umvue = 0.0852707811454435,
-    ubc_mle = 0.124373414010114,
+    mue = 0.0919722335722843,
+    umvue = 0.0852753436127548,
+    ubc_mle = 0.124372959515161,
     cmle = 0.255952380952381,
-    cmue = 0.227227231085046,
-    umvcue = "Error when computing estimator please check input/control parameters subscript out of bounds",
-    cbc_mle = 0.227610271766579
+    cmue = 0.227240572121952,
+    umvcue = 0.226480718397521,
+    cbc_mle = 0.227626021703399
   ),
   binary_two_2 = list(
     ovr_mle = 0.136989875795846,
     stg1_mle = 0.143615392467082,
-    mue = 0.134164793876845,
-    umvue = 0.127847331202041,
-    ubc_mle = 0.132793502144576,
+    mue = 0.134164793876039,
+    umvue = 0.127847109186219,
+    ubc_mle = 0.132798545944198,
     cmle = 0.113899613899614,
-    cmue = 0.185089679181559,
-    umvcue = "Error when computing estimator please check input/control parameters subscript out of bounds",
-    cbc_mle = 0.190873521912975
+    cmue = 0.185089748098214,
+    umvcue = 0.172351857893115,
+    cbc_mle = 0.190861178397962
   ),
   normal_single_2 = list(
     ovr_mle = 3,
     stg1_mle = 2.2,
-    mue = 2.37049993026215,
-    umvue = 2.0515810193489,
-    ubc_mle = 2.82997440411574,
+    mue = 2.37049993026327,
+    umvue = 2.05158585319685,
+    ubc_mle = 2.82998003749646,
     cmle = 3.61818181818182,
-    cmue = 3.74305673024818,
-    umvcue = "Error when computing estimator please check input/control parameters subscript out of bounds",
-    cbc_mle = 3.74834039280096
+    cmue = 3.74305673170153,
+    umvcue = 3.73286549957311,
+    cbc_mle = 3.74832832575293
   ),
   normal_parallel_2 = list(
     ovr_mle = 3.2,
     stg1_mle = 2.2,
-    mue = 2.96112752925287,
-    umvue = 2.59085305420543,
-    ubc_mle = 2.94501011725883,
+    mue = 2.96112752924965,
+    umvue = 2.59085889002223,
+    ubc_mle = 2.94500338808257,
     cmle = 3.97272727272727,
-    cmue = 3.70065892896155,
-    umvcue = "Error when computing estimator please check input/control parameters subscript out of bounds",
-    cbc_mle = 3.71548158331051
+    cmue = 3.70065892895788,
+    umvcue = 3.67069994861919,
+    cbc_mle = 3.71548089487203
   ),
   normal_crossover_2 = list(
     ovr_mle = 1.6,
     stg1_mle = 1.1,
-    mue = 1.69590602679798,
-    umvue = "Error when computing estimator please check input/control parameters non-numeric argument to binary operator",
-    ubc_mle = 1.47250206801137,
+    mue = 1.4805679222482,
+    umvue = 1.29542944501111,
+    ubc_mle = 1.47250186009586,
     cmle = 1.98636363636364,
-    cmue = 6.54618527568372,
-    umvcue = "Error when computing estimator please check input/control parameters subscript out of bounds",
-    cbc_mle = 1.85774971825345
+    cmue = 1.85033139209425,
+    umvcue = 1.8353499743096,
+    cbc_mle = 1.85774056945323
   ),
   binary_single_3 = list(
     ovr_mle = 0.138157894736842,
     stg1_mle = 0.073019801980198,
-    mue = 0.0678415444319545,
-    umvue = 0.0651717271939884,
-    ubc_mle = 0.134822272999,
+    mue = 0.0678415444321158,
+    umvue = 0.0651729524874375,
+    ubc_mle = 0.13483720724814,
     cmle = 0.172872340425532,
-    cmue = 0.359790840230583,
-    umvcue = "Error when computing estimator please check input/control parameters subscript out of bounds",
-    cbc_mle = 0.359939283350945
+    cmue = 0.358491827441869,
+    umvcue = 0.359683136823126,
+    cbc_mle = 0.35986410449994
   ),
   binary_two_3 = list(
     ovr_mle = 0.13859649122807,
     stg1_mle = 0.143615392467082,
-    mue = 0.120183350528988,
-    umvue = 0.108933858098618,
-    ubc_mle = 0.131629631572597,
+    mue = 0.120183554129579,
+    umvue = 0.108933857329919,
+    ubc_mle = 0.131644150151587,
     cmle = 0.14477335800185,
-    cmue = 0.243226015089329,
-    umvcue = "Error when computing estimator please check input/control parameters subscript out of bounds",
-    cbc_mle = 0.245523560701482
+    cmue = 0.243230535058607,
+    umvcue = 0.238879828278628,
+    cbc_mle = 0.245540777118279
   ),
   normal_single_3 = list(
     ovr_mle = 2.5,
     stg1_mle = 2.2,
-    mue = 1.38798928126357,
-    umvue = 1.30522026181733,
-    ubc_mle = 2.33765710323179,
+    mue = 1.38798928126564,
+    umvue = 1.30522041570562,
+    ubc_mle = 2.33764924650758,
     cmle = 1.28125,
-    cmue = 5.39316560678961,
-    umvcue = "Error when computing estimator please check input/control parameters subscript out of bounds",
-    cbc_mle = 5.39568576781401
+    cmue = 5.39265720852233,
+    umvcue = 5.38899324657151,
+    cbc_mle = 5.39547193230777
   ),
   normal_parallel_3 = list(
     ovr_mle = 2.6,
     stg1_mle = 2.2,
-    mue = 1.95509054687325,
-    umvue = 1.76202447448456,
-    ubc_mle = 2.42871356856888,
+    mue = 1.95509054462876,
+    umvue = 1.76202458392925,
+    ubc_mle = 2.42869835940712,
     cmle = 1.1375,
-    cmue = 4.64161112492312,
-    umvcue = "Error when computing estimator please check input/control parameters subscript out of bounds",
-    cbc_mle = 4.65568995286445
+    cmue = 4.64159475695455,
+    umvcue = 4.61539261757338,
+    cbc_mle = 4.655690935114
   ),
   normal_crossover_3 = list(
     ovr_mle = 1.3,
     stg1_mle = 1.1,
-    mue = 0.981457228180246,
-    umvue = "Error when computing estimator please check input/control parameters non-numeric argument to binary operator",
-    ubc_mle = 1.21434899308237,
+    mue = 0.97754532755612,
+    umvue = 0.881012291964623,
+    ubc_mle = 1.21434908346218,
     cmle = 0.56875,
-    cmue = 9.99994686184775,
-    umvcue = "Error when computing estimator please check input/control parameters subscript out of bounds",
-    cbc_mle = 2.32784036717765
+    cmue = 2.32081256360326,
+    umvcue = 2.30769630878669,
+    cbc_mle = 2.32784546755751
   ),
   normal_parallel_stop1 = list(
     ovr_mle = 3.5,
     stg1_mle = 3.5,
-    mue = "Length of list of Superiority bounds should be one less than the maximum number of stages",
-    umvue = "Length of list of Superiority bounds should be one less than the maximum number of stages",
-    ubc_mle = "Length of list of Superiority bounds should be one less than the maximum number of stages",
+    mue = 3.39188922809314,
+    umvue = 3.5,
+    ubc_mle = 3.2295245200554,
     cmle = "Conditioning on a stage greater than maximum trial stage",
-    cmue = "Length of list of Superiority bounds should be one less than the maximum number of stages",
-    umvcue = "Length of list of Superiority bounds should be one less than the maximum number of stages",
-    cbc_mle = "Length of list of Superiority bounds should be one less than the maximum number of stages"
+    cmue = -5.82660409040935,
+    umvcue = 3.5,
+    cbc_mle = -9.99253583160661
   ),
   binary_two_bad = list(
     ovr_mle = c(
