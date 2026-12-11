@@ -50,7 +50,7 @@ cmle <- function(stage, max_stage, c_region, info_vector, z,
   # log p(stage, z; theta) - log P(stop at stage; theta)
   theta_objective <- function(theta) {
     joint <- dsnorm(x = z, stage = stage, max_stage = max_stage, c_region = c_region,
-                    info_vector = info_vector, theta = theta, eps = eps)
+                    info_vector = info_vector, theta = theta)
     p_stage <- psnorm(lower = -Inf, upper = Inf, stage = stage, max_stage = max_stage,
                       c_region = c_region, info_vector = info_vector, theta = theta)
     value <- log(joint) - log(p_stage)

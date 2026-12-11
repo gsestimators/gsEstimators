@@ -27,6 +27,13 @@ app_ui <- function() {
                    min = 1, max = NA, value = 2, step = 1),
       numericInput("stage_reached", "Trial stage reached:",
                    min = 1, max = NA, value = 2, step = 1),
+      # The ubc-MLE needs the information at stages not reached after an
+      # early stop; see check_planned() in estimate.R
+      conditionalPanel("input.estimator == 'ubc_mle'",
+        textInput("planned",
+                  "Planned cumulative sample size (or information fraction) at every stage (csv), needed after an early stop:",
+                  value = "")
+      ),
 
       tags$hr(),
       tags$h5("Stopping bounds"),
@@ -89,6 +96,7 @@ app_server <- function(input, output, session) {
                   lower = input$lower_bound, upper = input$upper_bound,
                   search = ctl$search,
                   stage_conditional = ctl$stage_conditional,
+                  planned = input$planned,
                   control = ctl$control)
     })
 

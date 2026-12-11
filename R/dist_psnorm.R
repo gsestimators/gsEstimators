@@ -55,7 +55,7 @@ psnorm <- function(lower, upper, stage, max_stage, c_region = NULL, info_vector,
     p_lower <- pnorm(lower, mean = mean_z, sd = 1, lower.tail = TRUE)
     p_upper <- pnorm(upper, mean = mean_z, sd = 1, lower.tail = FALSE)
     
-    return(1 - (p_lower + p_upper))
+    return(pnorm_interval(lower, upper, mean_z))
   }
   
   # Stage k > 1: Multivariate normal CDF with continuation constraints
@@ -70,7 +70,7 @@ psnorm <- function(lower, upper, stage, max_stage, c_region = NULL, info_vector,
   lower_lim <- c(c_region[, 1], lower)
   upper_lim <- c(c_region[, 2], upper)
   # Compute P(Z_1 ∈ C_1, ..., Z_{k-1} ∈ C_{k-1}, lower < Z_k < upper)
-  p1 <- pmvnorm(lower = lower_lim, 
+  p1 <- gs_pmvnorm(lower = lower_lim, 
                 upper = upper_lim, 
                 mean = mean_z, 
                 corr = cor_mat)[[1]]
@@ -87,13 +87,13 @@ psnorm <- function(lower, upper, stage, max_stage, c_region = NULL, info_vector,
         mean_z <- theta * sqrt(info_vector[1])
         p_lower <- pnorm(lower, mean = mean_z, sd = 1, lower.tail = TRUE)
         p_upper <- pnorm(upper, mean = mean_z, sd = 1, lower.tail = FALSE)
-        return(1 - (p_lower + p_upper))
+        return(pnorm_interval(lower, upper, mean_z))
       }
       cor_mat <- create_correlation_matrix(info_vector[1:stage])
       mean_z <- theta * sqrt(info_vector[1:stage])
       lower_lim <- c(c_region[1:(stage - 1), 1], lower)
       upper_lim <- c(c_region[1:(stage - 1), 2], upper)
-      p1 <- pmvnorm(lower = lower_lim, upper = upper_lim,  mean = mean_z, sigma = cor_mat)[[1]]
+      p1 <- gs_pmvnorm(lower = lower_lim, upper = upper_lim,  mean = mean_z, sigma = cor_mat)[[1]]
       return(p1)
     }
     if(lower <= futility & upper <= futility) {
@@ -101,13 +101,13 @@ psnorm <- function(lower, upper, stage, max_stage, c_region = NULL, info_vector,
         mean_z <- theta * sqrt(info_vector[1])
         p_lower <- pnorm(lower, mean = mean_z, sd = 1, lower.tail = TRUE)
         p_upper <- pnorm(upper, mean = mean_z, sd = 1, lower.tail = FALSE)
-        return(1 - (p_lower + p_upper))
+        return(pnorm_interval(lower, upper, mean_z))
       }
       cor_mat <- create_correlation_matrix(info_vector[1:stage])
       mean_z <- theta * sqrt(info_vector[1:stage])
       lower_lim <- c(c_region[1:(stage - 1), 1], lower)
       upper_lim <- c(c_region[1:(stage - 1), 2], upper)
-      p1 <- pmvnorm(lower = lower_lim, upper = upper_lim,  mean = mean_z, sigma = cor_mat)[[1]]
+      p1 <- gs_pmvnorm(lower = lower_lim, upper = upper_lim,  mean = mean_z, sigma = cor_mat)[[1]]
       return(p1)
     }
     if(lower <= futility & upper >= futility & upper <= efficacy) {
@@ -115,13 +115,13 @@ psnorm <- function(lower, upper, stage, max_stage, c_region = NULL, info_vector,
         mean_z <- theta * sqrt(info_vector[1])
         p_lower <- pnorm(lower, mean = mean_z, sd = 1, lower.tail = TRUE)
         p_upper <- pnorm(futility, mean = mean_z, sd = 1, lower.tail = FALSE)
-        return(1 - (p_lower + p_upper))
+        return(pnorm_interval(lower, futility, mean_z))
       }
       cor_mat <- create_correlation_matrix(info_vector[1:stage])
       mean_z <- theta * sqrt(info_vector[1:stage])
       lower_lim <- c(c_region[1:(stage - 1), 1], lower)
       upper_lim <- c(c_region[1:(stage - 1), 2], futility)
-      p1 <- pmvnorm(lower = lower_lim, upper = upper_lim,  mean = mean_z, sigma = cor_mat)[[1]]
+      p1 <- gs_pmvnorm(lower = lower_lim, upper = upper_lim,  mean = mean_z, sigma = cor_mat)[[1]]
       return(p1)
     }
     if(lower >= futility & lower <= efficacy & upper >= efficacy) {
@@ -129,13 +129,13 @@ psnorm <- function(lower, upper, stage, max_stage, c_region = NULL, info_vector,
         mean_z <- theta * sqrt(info_vector[1])
         p_lower <- pnorm(efficacy, mean = mean_z, sd = 1, lower.tail = TRUE)
         p_upper <- pnorm(upper, mean = mean_z, sd = 1, lower.tail = FALSE)
-        return(1 - (p_lower + p_upper))
+        return(pnorm_interval(efficacy, upper, mean_z))
       }
       cor_mat <- create_correlation_matrix(info_vector[1:stage])
       mean_z <- theta * sqrt(info_vector[1:stage])
       lower_lim <- c(c_region[1:(stage - 1), 1], efficacy)
       upper_lim <- c(c_region[1:(stage - 1), 2], upper)
-      p1 <- pmvnorm(lower = lower_lim, upper = upper_lim,  mean = mean_z, sigma = cor_mat)[[1]]
+      p1 <- gs_pmvnorm(lower = lower_lim, upper = upper_lim,  mean = mean_z, sigma = cor_mat)[[1]]
       return(p1)
     }
     if(lower <= futility & upper >= efficacy) {
@@ -148,8 +148,8 @@ psnorm <- function(lower, upper, stage, max_stage, c_region = NULL, info_vector,
         p_lower_2 <- pnorm(efficacy, mean = mean_z, sd = 1, lower.tail = TRUE)
         p_upper_2 <- pnorm(upper, mean = mean_z, sd = 1, lower.tail = FALSE)
         
-        part_1 = 1 - (p_lower_1 + p_upper_1)
-        part_2 = 1 - (p_lower_2 + p_upper_2)
+        part_1 = pnorm_interval(lower, futility, mean_z)
+        part_2 = pnorm_interval(efficacy, upper, mean_z)
         
         return(part_1 + part_2)
       }
@@ -162,8 +162,8 @@ psnorm <- function(lower, upper, stage, max_stage, c_region = NULL, info_vector,
       lower_lim_2 <- c(c_region[1:(stage - 1), 1], lower)
       upper_lim_2 <- c(c_region[1:(stage - 1), 2], futility)
       
-      part_1 <- pmvnorm(lower = lower_lim_1, upper = upper_lim_1,  mean = mean_z, sigma = cor_mat)[[1]]
-      part_2 <- pmvnorm(lower = lower_lim_2, upper = upper_lim_2,  mean = mean_z, sigma = cor_mat)[[1]]
+      part_1 <- gs_pmvnorm(lower = lower_lim_1, upper = upper_lim_1,  mean = mean_z, sigma = cor_mat)[[1]]
+      part_2 <- gs_pmvnorm(lower = lower_lim_2, upper = upper_lim_2,  mean = mean_z, sigma = cor_mat)[[1]]
       return(part_1 + part_2)
     }
     else{
@@ -175,3 +175,37 @@ psnorm <- function(lower, upper, stage, max_stage, c_region = NULL, info_vector,
 
 
 #psnorm(lower = Inf, upper = Inf, stage = 3, max_stage =3, info_vector = c(Ihat_1, Ihat_2, 450), c_region = matrix(c(-Inf, 2.797, -Inf, 2.101), ncol = 2, byrow = TRUE), theta = 0.1 )
+
+# P(lower < Z < upper) for Z ~ N(mean, 1), computed from whichever tail is
+# smaller. 1 - (P(Z < lower) + P(Z > upper)) cancels to 0 once the interval
+# lies far in a tail (below about 1e-16), which made the conditional
+# estimators fail when the observed z is just past a stopping bound.
+pnorm_interval <- function(lower, upper, mean) {
+  if (lower >= upper) return(0)
+  if (lower > mean) {
+    pnorm(lower, mean = mean, lower.tail = FALSE) -
+      pnorm(upper, mean = mean, lower.tail = FALSE)
+  } else {
+    pnorm(upper, mean = mean) - pnorm(lower, mean = mean)
+  }
+}
+
+# pmvnorm() with a deterministic, accurate algorithm ------------------------------
+#
+# The default GenzBretz() is randomised quasi Monte Carlo with an absolute error
+# of about 1e-3, so in 3 or more dimensions each call returns a slightly
+# different number. Estimators that optimise or root-find over these
+# probabilities (cmle, cmue, mue, cbc-MLE) then wobble from run to run. Miwa()
+# is deterministic and, with 512 steps, accurate to about 1e-12 for the few
+# dimensions a group sequential design has, at a few ms per call. Miwa needs
+# finite limits, so infinite bounds are cut at 40 sd from the mean (all the
+# variances here are 1), which loses nothing.
+gs_pmvnorm <- function(lower, upper, mean, sigma = NULL, corr = NULL) {
+  if (is.null(sigma)) sigma <- corr
+  sigma <- as.matrix(sigma)
+  lower <- pmax(lower, mean - 40)
+  upper <- pmin(upper, mean + 40)
+  if (any(lower >= upper)) return(0)
+  mvtnorm::pmvnorm(lower = lower, upper = upper, mean = mean, sigma = sigma,
+                   algorithm = mvtnorm::Miwa(steps = 512))
+}

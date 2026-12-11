@@ -10,7 +10,9 @@ for (case_name in names(test_cases)) {
         expect_type(got, "character")
         expect_identical(squish(got), want)
       } else {
-        expect_equal(got, want, tolerance = 1e-10)
+        # 1e-6 rather than tighter: integrate() and pmvnorm() differ in the
+        # 8th digit or so between machines (seen up to 1.6e-8 here)
+        expect_equal(got, want, tolerance = 1e-6)
       }
     })
   }
