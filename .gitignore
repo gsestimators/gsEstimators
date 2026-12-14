@@ -2,3 +2,10 @@
 .Rhistory
 .RData
 .Ruserdata
+.Rapp.history
+*.Rcheck/
+*.tar.gz
+.httr-oauth
+.Renviron
+.env
+rsconnect/
