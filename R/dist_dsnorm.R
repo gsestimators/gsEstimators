@@ -1,40 +1,33 @@
-#' Density Function for Group Sequential Normal Test Statistics
+#' Density of the group sequential test statistic at stopping
 #'
-#' Computes the density function p(k,z;θ) for group sequential test statistics as show in ref(the refference to the book).
-#' For k=1, this reduces to the standard normal density. For k>1, it computes
-#' the conditional density given the continuation region constraints from
-#' previous stages.
+#' Density p(k, x; theta) of stopping at `stage` with Z_k = x, that is the
+#' density of Z_k = x jointly with Z_1, ..., Z_(k-1) having stayed in their
+#' continuation regions (Jennison and Turnbull, 2000, ch. 8). At an interim
+#' stage it is 0 inside that stage's continuation region. At stage 1 it is the
+#' N(theta * sqrt(I_1), 1) density; later stages use the exact truncated
+#' multivariate normal marginal from tmvtnorm.
 #'
-#' @param x Numeric value at which to evaluate the density
-#' @param k Integer, current end stage number (1, 2, 3, ...)
-#' @param c_region Matrix with 2 columns, continuation region bounds for stages 1 to k-1.
-#'                 Column 1: lower bounds, Column 2: upper bounds. NULL for k=1.
-#' @param info_vector Numeric vector of information levels at each stage
-#' @param theta Numeric, true parameter value (effect size)
-#' @param eps Numeric, small value for numerical differentiation by finite differences (default: 1e-5)
-#'
-#' @return Numeric, density value at x
-#'
-#' @details
-#' The function implements the density of Z_k | (Z_1, ..., Z_{k-1}) ∈ C_{k-1}
-#' where C_{k-1} is the continuation region up to stage k-1.
-#'
-#' For k=1: Returns dnorm(x - θ√I_1)
-#' For k>1: Uses numerical differentiation of the multivariate normal CDF
+#' @param x Value of Z_k.
+#' @param stage Stage k at which the trial stops.
+#' @param max_stage Maximum number of stages in the design.
+#' @param c_region Matrix with 2 columns (futility, efficacy) and a row for each
+#'   stage before the last. NULL for a single stage design.
+#' @param info_vector Information levels I_1, ..., I_k (later ones ignored).
+#' @param theta Effect size.
+#' @param log Return the log density.
+#' @return The density at x.
 #'
 #' @references
 #' Jennison, C. and Turnbull, B. W. (2000).
 #' \emph{Group Sequential Methods with Applications to Clinical Trials}.
-#' Chapman & Hall/CRC. Chapter 2.
+#' Chapman & Hall/CRC.
 #'
 #' @examples
-#' # Stage 1 density
-#' dsnorm(x = 1.5, k = 1, info_vector = c(0.5, 1.0), theta = 0.2)
-#'
-#' # Stage 2 density with continuation region
-#' c_region <- matrix(c(-1, 1), nrow = 1, ncol = 2)
-#' dsnorm(x = 1.2, k = 2, c_region = c_region, info_vector = c(0.5, 1.0), theta = 0.2)
-#'
+#' dsnorm(x = 1.5, stage = 1, max_stage = 1, info_vector = 10, theta = 0.2)
+#' dsnorm(x = 1.2, stage = 2, max_stage = 2,
+#'        c_region = matrix(c(-1, 1), nrow = 1), info_vector = c(5, 10),
+#'        theta = 0.2)
+#' @noRd
 dsnorm <- function(x, stage, max_stage, c_region = NULL, info_vector, theta, log = FALSE) {
 
   # Interim stage: zero density inside the continuation region

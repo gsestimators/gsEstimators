@@ -17,6 +17,7 @@
 #' See ?uniroot for more details
 #'
 #' @return Numeric value representing the conditional median unbiased estimate of theta
+#' @noRd
 #' 
 # stage = 3
 # max_stage = 3

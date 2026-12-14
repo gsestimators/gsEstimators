@@ -1,5 +1,5 @@
 #Function to calculate the UMVUE -----------------------------------------------
-umvue <- function(stage, max_stage, c_region, info_vector, z, theta = 0, eps = 1e-5, 
+umvue <- function(stage, max_stage, c_region, info_vector, z, theta = 0,
                     rel_tol = .Machine$double.eps^0.25,
                     abs_tol = .Machine$double.eps^0.25, subdivisions = 100L) {
   

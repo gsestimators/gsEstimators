@@ -5,7 +5,7 @@
 # renormalised by P(stop at stage).
 cbc_MLE <- function(mle, stage, max_stage, info_vector, c_region, 
                     theta_lower = -0.5, theta_upper = 0.5, tolerance = 1e-6,
-                    eps = 1e-5, rel_tol = .Machine$double.eps^0.25,
+                    rel_tol = .Machine$double.eps^0.25,
                     abs_tol = .Machine$double.eps^0.25, subdivisions = 100L){
 
   #Where the trial stops at this stage: below the futility or above the

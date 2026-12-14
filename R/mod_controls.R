@@ -15,12 +15,6 @@ controls_ui <- function(id) {
       as a comma separated list (e.g. 1, 2, ..., 5)."),
     br(),
 
-    fluidRow(column(width = 6,
-      tags$h6("Arguments for Density Approximation", style = "margin-top: -8px;"),
-      numericInput(ns("epsilon"), "Epsilon (argument for probability density):",
-                   min = 1e-10, max = 1, value = 1e-5)
-    )),
-
     # Search interval for the root finding (MUE, cMUE) or optimisation
     # (ubc-MLE, cbc-MLE)
     conditionalPanel(shown_for(needs_search),
@@ -89,7 +83,7 @@ controls_server <- function(id, endpoint) {
     })
 
     reactive(list(
-      control = gs_control(eps = input$epsilon, rel_tol = input$rel_tol,
+      control = gs_control(rel_tol = input$rel_tol,
                            abs_tol = input$abs_tol,
                            subdivisions = input$subdivisions,
                            tolerance = input$tolerance,

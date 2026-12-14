@@ -25,16 +25,15 @@ needs_search <- c("mue", "ubc_mle", "cmue", "cbc_mle")
 
 #' Control settings for the numerical methods
 #'
-#' @param eps Step for the finite difference density approximation.
 #' @param rel_tol,abs_tol,subdivisions Passed to [integrate()].
 #' @param tolerance,max_iter,n Root finding settings for the MUE and cMUE.
 #' @param tail_type "upper", "lower" or "two", for the MUE.
 #' @noRd
-gs_control <- function(eps = 1e-5, rel_tol = .Machine$double.eps^0.25,
+gs_control <- function(rel_tol = .Machine$double.eps^0.25,
                        abs_tol = .Machine$double.eps^0.25, subdivisions = 100L,
                        tolerance = .Machine$double.eps^0.25, max_iter = 1000,
                        n = 100, tail_type = "upper") {
-  list(eps = eps, rel_tol = rel_tol, abs_tol = abs_tol,
+  list(rel_tol = rel_tol, abs_tol = abs_tol,
        subdivisions = subdivisions, tolerance = tolerance, max_iter = max_iter,
        n = n, tail_type = tail_type)
 }
@@ -163,7 +162,7 @@ gs_estimate <- function(design, estimator, stage, max_stage, lower = NULL,
                 theta_lower = search[1], theta_upper = search[2],
                 tail_type = ct$tail_type, max_iter = ct$max_iter, n = ct$n),
       umvue = umvue(stage = stage, max_stage = max_stage, c_region = c_region,
-                    info_vector = s$info_vector, z = z, eps = ct$eps,
+                    info_vector = s$info_vector, z = z,
                     rel_tol = ct$rel_tol, abs_tol = ct$abs_tol,
                     subdivisions = ct$subdivisions),
       ubc_mle = ubc_MLE(mle = design$mle(stage), stage = stage,
@@ -171,7 +170,7 @@ gs_estimate <- function(design, estimator, stage, max_stage, lower = NULL,
                         info_vector = full_info(s$info_vector, planned,
                                                 stage, max_stage),
                         c_region = c_region, theta_lower = search[1],
-                        theta_upper = search[2], eps = ct$eps,
+                        theta_upper = search[2],
                         rel_tol = ct$rel_tol, abs_tol = ct$abs_tol),
       cmue = cmue(stage = stage, max_stage = max_stage, c_region = c_region,
                   info_vector = s$info_vector, z = z,
@@ -179,12 +178,12 @@ gs_estimate <- function(design, estimator, stage, max_stage, lower = NULL,
                   theta_upper = search[2]),
       umvcue = umvcue(stage = stage, max_stage = max_stage,
                       c_region = c_region, info_vector = s$info_vector, z = z,
-                      eps = ct$eps, rel_tol = ct$rel_tol,
+                      rel_tol = ct$rel_tol,
                       abs_tol = ct$abs_tol, subdivisions = ct$subdivisions),
       cbc_mle = cbc_MLE(mle = design$mle(stage), stage = stage,
                         max_stage = max_stage, info_vector = s$info_vector,
                         c_region = c_region, theta_lower = search[1],
-                        theta_upper = search[2], eps = ct$eps,
+                        theta_upper = search[2],
                         rel_tol = ct$rel_tol, abs_tol = ct$abs_tol)
     ),
     error = function(e) {

@@ -9,7 +9,7 @@
 estimator_ids <- c("ovr_mle", "stg1_mle", "mue", "umvue", "ubc_mle", "cmle",
                    "cmue", "umvcue", "cbc_mle")
 
-default_control <- list(eps = 1e-5, rel_tol = 0.0001220703,
+default_control <- list(rel_tol = 0.0001220703,
                         abs_tol = 0.0001220703, subdivisions = 100,
                         tolerance = 0.0001220703, max_iter = 1000, n = 100,
                         tail_type = "upper")

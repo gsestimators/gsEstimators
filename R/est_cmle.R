@@ -13,7 +13,6 @@
 #' @param theta_lower Numeric, lower bound for \eqn{\theta} in optimization (default: 0)
 #' @param theta_upper Numeric, upper bound for \eqn{\theta} in optimization (default: 5)
 #' @param theta_initial Numeric, initial value for \eqn{\theta} to start optimization
-#' @param eps Numeric, small value used for numerical differentiation by finite differences in `dsnorm()` (default: 1e-5)
 #'
 #' @return Numeric value representing the conditional MLE of \eqn{\theta}
 #'
@@ -34,17 +33,17 @@
 #'
 #' @examples
 #' # Example for stage 1 (no continuation region)
-#' cmle(stage = 1, max_stage = 2, c_region = matrix(c(-1, 1), nrow = 1), info_vector = c(0.5, 1.0), z = 1.5,
-#'      theta_initial = 0.5)
+#' cmle(stage = 1, max_stage = 1, c_region = NULL, info_vector = 4, z = 1.5,
+#'      theta_lower = -2, theta_upper = 2)
 #'
 #' # Example for stage 2 with continuation region
 #' c_region <- matrix(c(-1, 1), nrow = 1, ncol = 2)
 #' cmle(stage = 2, max_stage = 2, c_region = c_region, info_vector = c(0.5, 1.0), z = 1.2,
 #'      theta_lower = -2, theta_upper = 2, theta_initial = 0)
-#'
+#' @noRd
 cmle <- function(stage, max_stage, c_region, info_vector, z,
                  theta_lower = 0, theta_upper = 5,
-                 theta_initial = (theta_lower + theta_upper) / 2, eps = 1e-5) {
+                 theta_initial = (theta_lower + theta_upper) / 2) {
 
   # Conditional log-likelihood of theta given the trial stopped at this stage:
   # log p(stage, z; theta) - log P(stop at stage; theta)

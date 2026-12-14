@@ -1,23 +1,5 @@
-
-#c_region = matrix(c(-0.6933,3.7103, 1.0042, 2.5114), ncol = 2, byrow = TRUE)
-#n_e <- c(188, 376, 564)
-# n_c <- c(188, 376, 564)
-# s_e <- rbinom(1,c(188, 376, 564 ),0.25)
-# s_c <- rbinom(1,c(188, 376, 564 ),0.1)
-#
-# data <- data_bnry_tran(n_c,n_e,s_c,s_e, lower = c_region[, 1], upper = c_region[, 2])
-# #Function to calculate the UMVCUE ----------------------------------------------
-# stage = 1
-# max_stage = 3
-# info_vector = data$info_vector
-# z = data$z[1]
-# theta = 0
-# eps = 1e-5
-# rel_tol = .Machine$double.eps^0.25
-# abs_tol = .Machine$double.eps^0.25
-# subdivisions = 100L
-
-umvcue <- function(stage, max_stage, c_region, info_vector, z = NULL, theta = 0, eps = 1e-5,
+#Function to calculate the UMVCUE ----------------------------------------------
+umvcue <- function(stage, max_stage, c_region, info_vector, z = NULL, theta = 0,
                    rel_tol = .Machine$double.eps^0.25,
                    abs_tol = .Machine$double.eps^0.25, subdivisions = 100L) {
 
