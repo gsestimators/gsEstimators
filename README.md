@@ -17,7 +17,7 @@ run_app()
 | `R/est_*.R`, `R/dist_*.R` | The estimators and the group sequential densities they use, on the (information, Z) scale. |
 | `R/check_*.R` | Input checks that return error messages. |
 | `R/app_designs.R` | The designs offered in the app, with their input labels and defaults. Add a design here. |
-| `R/app.R`, `R/mod_*.R` | The Shiny app: layout, trial data module, control settings module, result module. |
+| `R/app.R` | The Shiny app in one file: page layout, the inputs shown for each trial type and estimator, and the call to `gs_estimate()`. |
 
 Example without the app:
 

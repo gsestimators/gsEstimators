@@ -1,4 +1,4 @@
-# Trial designs offered in the app ------------------------------------------------
+# Trial designs usable in the app
 #
 # Each entry names its endpoint and trial type as shown in the sidebar, the
 # design_*() function that builds it, and the data inputs it needs. Input names
@@ -78,16 +78,25 @@ app_endpoints <- list(
   "Binary" = list(types = c("Single-arm", "Two-arm"), selected = "Two-arm"),
   "Normal" = list(types = c("Single-arm", "Parallel", "Paired",
                             "Two Period Crossover"), selected = "Parallel"),
-  # Not implemented yet: selecting it shows a notice instead of estimators
+  # Not implemented yet.
+  # Selecting it shows a notice instead of estimators
   "Time to Event" = list(types = c("Single-arm", "Two-arm"),
                          selected = "Two-arm")
 )
 
 # Look up the design id for an endpoint and trial type (NULL if none)
-find_design <- function(endpoint, trial_type) {
-  for (id in names(app_designs)) {
-    d <- app_designs[[id]]
-    if (identical(d$endpoint, endpoint) && identical(d$trial_type, trial_type)) {
+
+# This takes a trial endpoint say "binary", and a trial type say "Single-arm"
+# It loops over the names of the app_designs list which returns the string name for the entries of app_designs
+# eg names(app_designs) returns "binary_single"    "binary_two_arm"   "normal_single"    "normal_parallel"  "normal_paired"    "normal_crossover"
+# If the endpoint and trial_type match an entry in  the app designs the app_design name is returned else returning NULL
+find_design <- function(endpoint, trial_type)
+{
+  for (id in names(app_designs))
+  {
+    temp_design <- app_designs[[id]]
+    if (identical(temp_design$endpoint, endpoint) && identical(temp_design$trial_type, trial_type))
+    {
       return(id)
     }
   }
