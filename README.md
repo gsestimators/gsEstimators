@@ -1,5 +1,15 @@
 # gsEstimators
 
+Hello and welcome to the "group sequential estimators" shiny app!
+
+This project aims to allow a range of different estimators to be calculated for different endpoints for group sequential trials. 
+## Endpoints and Trial Types
+- Binary: Single-Arm, Two-Arm
+- Normal: Single-Arm, 
+
+## Trial Types
+- 
+
 Estimators for the treatment effect after a group sequential trial (MLE, MUE,
 UMVUE, ubc-MLE, cMLE, cMUE, UMVCUE, cbc-MLE), with a Shiny app.
 
