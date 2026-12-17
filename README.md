@@ -29,6 +29,9 @@ Descriptions of all estimators are in Robertson et al. (2023), [Point estimation
 ```r
 # Make sure devtools is installed
 devtools::install_github("gsestimators/gsEstimators")
+```
+## Running The Package
+```r
 library(gsEstimators)
 run_app()
 ```
