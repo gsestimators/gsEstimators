@@ -52,3 +52,7 @@ d <- gsEstimators:::design_normal_parallel(
 gsEstimators:::gs_estimate(d, "mue", stage = 2, max_stage = 2,
                            lower = -Inf, upper = 2.797, search = c(-10, 10))
 ```
+## Planned Work
+- Add bootstrapped confidence intervals and p-values
+- Add simulation of a 4 stage trial to show each estimator
+- Add Time to event endpoints
