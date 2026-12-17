@@ -73,14 +73,22 @@ app_designs <- list(
   )
 )
 
-# Endpoints in the sidebar, with each one's trial types and default type
+# Endpoints in the sidebar, with each one's trial types and default type.
+# Types are named vectors: the name is the label shown in the app, the value
+# is the trial_type used by app_designs and find_design().
 app_endpoints <- list(
-  "Binary" = list(types = c("Single-arm", "Two-arm"), selected = "Two-arm"),
-  "Normal" = list(types = c("Single-arm", "Parallel", "Paired",
-                            "Two Period Crossover"), selected = "Parallel"),
+  "Binary" = list(types = c("Single-arm" = "Single-arm",
+                            "Two-arm parallel" = "Two-arm"),
+                  selected = "Two-arm"),
+  "Normal" = list(types = c("Single-arm" = "Single-arm",
+                            "Two-arm parallel" = "Parallel",
+                            "Paired" = "Paired",
+                            "Crossover" = "Two Period Crossover"),
+                  selected = "Parallel"),
   # Not implemented yet.
   # Selecting it shows a notice instead of estimators
-  "Time to Event" = list(types = c("Single-arm", "Two-arm"),
+  "Time to Event" = list(types = c("Single-arm" = "Single-arm",
+                                   "Two-arm parallel" = "Two-arm"),
                          selected = "Two-arm")
 )
 
