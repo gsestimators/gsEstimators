@@ -56,3 +56,4 @@ gsEstimators:::gs_estimate(d, "mue", stage = 2, max_stage = 2,
 - Add bootstrapped confidence intervals and p-values
 - Add simulation of a 4 stage trial to show each estimator
 - Add Time to event endpoints
+- Add a md file with how each estimator was implemented and how trial data is converted to the canonical distribution.
